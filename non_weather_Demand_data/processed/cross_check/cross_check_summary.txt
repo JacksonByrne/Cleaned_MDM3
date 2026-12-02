@@ -1,0 +1,90 @@
+Main model file: /Users/catemercurio/Desktop/For MDM github/demand_components_2009_2019.csv
+Days compared: 3995 (2009-01-01 to 2019-12-31)
+
+=== CHECK C: hourly vs half-hourly description of the SAME real demand ===
+Correlation and slope between the PCA's own (half-hourly) values and the hourly re-computation. Close to 1 = the hourly comparison is fair.
+          correlation  slope
+response                    
+level             1.0  1.000
+PC1               1.0  0.987
+PC2               1.0  0.978
+PC3               1.0  0.980
+PC4               1.0  0.964
+
+=== CHECK A: calendar effects on the daily LEVEL (% change vs a normal Tue-Thu) ===
+actual = the real data;  model = what the main model reproduces;  missed = actual - model
+              effect  PCA script %  actual %  main model %  missed (points)  missed p
+    trend (per year)        -1.302    -1.302        -1.276           -0.026     0.509
+              Monday        -1.323    -1.323        -1.281           -0.042     0.681
+              Friday        -1.743    -1.743        -1.861            0.118     0.199
+            Saturday       -11.623   -11.623       -11.563           -0.060     0.573
+              Sunday       -13.897   -13.897       -13.857           -0.040     0.742
+        bank holiday       -11.034   -11.034       -11.112            0.078     0.895
+    Christmas run-up        -4.210    -4.210        -3.872           -0.338     0.819
+      Christmas core       -20.736   -20.736       -20.652           -0.084     0.932
+   Christmas between       -12.893   -12.893       -13.003            0.111     0.906
+BST (clocks forward)        -1.446    -1.446        -1.085           -0.361     0.638
+     summer holidays        -1.963    -1.963        -1.714           -0.249     0.490
+
+=== CHECK B: calendar effects on the daily SHAPE (PC scores) ===
+If the main model captures the calendar, 'missed' is ~0 and 'captured %' ~100.
+
+PC1:
+              effect  actual  main model  missed  missed p  captured %  missed, max % of demand FLAG
+    trend (per year)  0.0165      0.0168 -0.0003    0.6294    101.9212                   0.0095     
+              Monday  0.1045      0.1057 -0.0012    0.5726    101.1159                   0.0350     
+              Friday -0.0276     -0.0260 -0.0016    0.3664     94.1789                   0.0481     
+            Saturday -0.4001     -0.3943 -0.0059    0.0124     98.5346                   0.1758     
+              Sunday -0.5002     -0.4930 -0.0072    0.0117     98.5693                   0.2145     
+        bank holiday -0.4776     -0.4689 -0.0087    0.2630     98.1767                   0.2610     
+    Christmas run-up -0.0594     -0.0609  0.0015    0.9354    102.4758                   0.0441     
+      Christmas core -0.4707     -0.4769  0.0062    0.8607    101.3276                   0.1873     
+   Christmas between -0.2171     -0.2274  0.0103    0.5839    104.7298                   0.3079     
+BST (clocks forward)  0.0386      0.0228  0.0158    0.1028     59.0923                   0.4735     
+     summer holidays -0.0451     -0.0442 -0.0009    0.9009     97.9892                   0.0272     
+
+PC2:
+              effect  actual  main model  missed  missed p  captured %  missed, max % of demand FLAG
+    trend (per year) -0.0005     -0.0008  0.0004    0.4818         NaN                   0.0110     
+              Monday -0.0874     -0.0862 -0.0012    0.5667     98.5717                   0.0391     
+              Friday  0.0459      0.0419  0.0040    0.0530     91.3119                   0.1247     
+            Saturday -0.0038     -0.0064  0.0026    0.3950         NaN                   0.0822     
+              Sunday -0.1762     -0.1758 -0.0004    0.8999     99.7890                   0.0116     
+        bank holiday -0.0245     -0.0279  0.0034    0.6885    113.9475                   0.1071     
+    Christmas run-up -0.0123     -0.0141  0.0018    0.8891         NaN                   0.0575     
+      Christmas core -0.1276     -0.1202 -0.0074    0.7179     94.1744                   0.2328     
+   Christmas between -0.1227     -0.1160 -0.0068    0.6368     94.4881                   0.2118     
+BST (clocks forward)  0.0173      0.0270 -0.0097    0.2559    156.2334                   0.3038     
+     summer holidays -0.0219     -0.0190 -0.0030    0.5879     86.4168                   0.0933     
+
+PC3:
+              effect  actual  main model  missed  missed p  captured %  missed, max % of demand FLAG
+    trend (per year)  0.0016      0.0019 -0.0003    0.5385    119.4711                   0.0098     
+              Monday  0.0556      0.0525  0.0031    0.1760     94.4490                   0.0950     
+              Friday -0.0938     -0.0894 -0.0044    0.0427     95.3089                   0.1354     
+            Saturday -0.0851     -0.0833 -0.0017    0.5504     97.9500                   0.0537     
+              Sunday  0.0851      0.0833  0.0017    0.6363     97.9857                   0.0527     
+        bank holiday  0.0330      0.0326  0.0004    0.9693     98.7384                   0.0128     
+    Christmas run-up -0.0200     -0.0178 -0.0022    0.8707         NaN                   0.0685     
+      Christmas core -0.0942     -0.0935 -0.0007    0.9842     99.2694                   0.0212     
+   Christmas between  0.0590      0.0594 -0.0004    0.9778    100.6728                   0.0122     
+BST (clocks forward) -0.1132     -0.1139  0.0008    0.9437    100.6777                   0.0236     
+
+PC4:
+              effect  actual  main model  missed  missed p  captured %  missed, max % of demand FLAG
+    trend (per year) -0.0012     -0.0015  0.0003    0.2251    127.7393                   0.0126     
+              Monday  0.0206      0.0192  0.0014    0.3295     93.3436                   0.0524     
+              Friday -0.0442     -0.0431 -0.0011    0.4027     97.5078                   0.0421     
+            Saturday -0.0091     -0.0095  0.0004    0.8422    104.1587                   0.0145     
+              Sunday  0.0245      0.0243  0.0002    0.9275     99.0865                   0.0086     
+        bank holiday  0.0434      0.0434 -0.0000    0.9998    100.0032                   0.0001     
+    Christmas run-up  0.0021      0.0158 -0.0137    0.0043         NaN                   0.5239  <--
+      Christmas core -0.0509     -0.0373 -0.0136    0.0300     73.2730                   0.5196     
+   Christmas between -0.0196     -0.0072 -0.0124    0.0353     36.7061                   0.4735     
+BST (clocks forward)  0.0612      0.0671 -0.0059    0.3789    109.6573                   0.2259     
+     summer holidays  0.0106     -0.0087  0.0193    0.0000    -82.3032                   0.7368  <--
+
+=== WHAT THE MAIN MODEL MISSES (p < 0.01 and more than 10% of the real effect) ===
+  PC4   Christmas run-up       real +0.0021, model +0.0158, missed -0.0137 = at most 0.52% of demand (around 20:30) [the real effect itself is not significant]
+  PC4   summer holidays        real +0.0106, model -0.0087, missed +0.0193 = at most 0.74% of demand (around 20:30)
+Read the size in demand terms, not as a % of the real effect: a % of a near-zero effect can look huge while the demand difference is tiny.

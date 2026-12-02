@@ -1,0 +1,3 @@
+cluster,n_days,relative_level,level_vs_weekday_cluster_%,main_day_types,main_months
+1,254,1.039,0.0,"Tue 51, Wed 51, Thu 51, Fri 50, Mon 47, Christmas 4","Jun, Aug, Sep, Nov, Feb, Mar, Apr, Jul, Oct, Dec, Jan, May"
+2,110,0.912,-12.2,"Sat 50, Sun 49, Christmas 6, Bank hol 5","Jan, May, Jul, Dec, Mar, Apr, Aug, Oct, Feb, Jun, Sep, Nov"

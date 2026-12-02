@@ -1,0 +1,88 @@
+Input: /Users/catemercurio/Desktop/For MDM github/processed/demand_2009_2019_1h_utc.csv
+Days available for clustering: 3989 (2009-01-04 to 2019-12-28); clock-change days and the first/last 3 days are excluded.
+2016: 364 days x 24 hourly features
+
+=== 1. Choosing the number of clusters k (fitted on 2016) ===
+    inertia  silhouette
+k                      
+2   12.1318      0.6682
+3    9.9900      0.3787
+4    8.7693      0.2684
+5    7.7804      0.2559
+6    7.0110      0.2594
+7    6.3974      0.2419
+8    6.0072      0.2468
+9    5.5997      0.2455
+10   5.2027      0.2484
+inertia   = total squared distance of days to their cluster centre (always falls as k rises; look for the 'elbow' where it stops falling fast)
+silhouette = how much closer each day is to its own cluster than to the next nearest (-1 to 1; higher = better separated)
+Best silhouette: k = 2.  Using k = 2.
+
+=== 2. The 2 clusters (2016) ===
+         n_days  relative_level  mean_daily_GW  peak_hour  min_hour  peak_to_min  evening_minus_midday  spread_within
+cluster                                                                                                              
+1           254           1.039          35.02         17         4         1.72                 0.019          0.170
+2           110           0.912          30.67         18         4         1.61                 0.037          0.189
+relative_level       = average of the centre profile = day mean / 7-day mean (1.04 ~ busy weekday, 0.90 ~ Sunday)
+evening_minus_midday = (17-20h) minus (11-14h); positive = evening peak above midday
+spread_within        = average distance of days from their centre (smaller = tighter)
+
+Days in each cluster by day type:
+day_type  Mon  Tue  Wed  Thu  Fri  Sat  Sun  Bank hol  Christmas
+cluster                                                         
+1          47   51   51   51   50    0    0         0          4
+2           0    0    0    0    0   50   49         5          6
+
+Days in each cluster by month:
+         Jan  Feb  Mar  Apr  May  Jun  Jul  Aug  Sep  Oct  Nov  Dec
+cluster                                                            
+1         20   21   21   21   20   22   21   22   22   21   22   21
+2         11    8    9    9   11    8   10    9    8    9    8   10
+
+Where each day type goes (majority cluster and share of days):
+           n_days  main_cluster  share_in_main_%
+day_type                                        
+Mon            47             1            100.0
+Tue            51             1            100.0
+Wed            51             1            100.0
+Thu            51             1            100.0
+Fri            50             1            100.0
+Sat            50             2            100.0
+Sun            49             2            100.0
+Bank hol        5             2            100.0
+Christmas      10             2             60.0
+
+Bank holidays and Christmas days, with their cluster:
+  2016-01-01 Fri  Christmas  cluster 2  (level 0.943)
+  2016-01-02 Sat  Christmas  cluster 2  (level 0.944)
+  2016-03-25 Fri  Bank hol   cluster 2  (level 0.937)
+  2016-03-28 Mon  Bank hol   cluster 2  (level 0.955)
+  2016-05-02 Mon  Bank hol   cluster 2  (level 0.936)
+  2016-05-30 Mon  Bank hol   cluster 2  (level 0.918)
+  2016-08-29 Mon  Bank hol   cluster 2  (level 0.923)
+  2016-12-24 Sat  Christmas  cluster 2  (level 0.968)
+  2016-12-25 Sun  Christmas  cluster 2  (level 0.873)
+  2016-12-26 Mon  Christmas  cluster 2  (level 0.900)
+  2016-12-27 Tue  Christmas  cluster 1  (level 0.999)
+  2016-12-28 Wed  Christmas  cluster 1  (level 1.075)
+  2016-12-29 Thu  Christmas  cluster 1  (level 1.077)
+  2016-12-30 Fri  Christmas  cluster 1  (level 1.039)
+  2016-12-31 Sat  Christmas  cluster 2  (level 0.938)
+
+Cluster parameters (cluster 1 = main Tue-Thu cluster):
+         n_days  relative_level  level_vs_weekday_cluster_%                                       main_day_types
+cluster                                                                                                         
+1           254           1.039                         0.0  Tue 51, Wed 51, Thu 51, Fri 50, Mon 47, Christmas 4
+2           110           0.912                       -12.2              Sat 50, Sun 49, Christmas 6, Bank hol 5
+
+=== 3. Do the 2016 clusters hold in other years? ===
+Each year's days are (a) assigned to the nearest 2016 centre and (b) clustered from scratch with the same k.
+Adjusted Rand index (ARI) compares (a) with (b): 1 = identical grouping, 0 = no better than chance.
+      n_days  ARI_vs_own_clustering  day_types_in_2016_cluster_%  mean_dist_to_2016_centre
+year                                                                                      
+2014     363                  1.000                         98.6                     0.182
+2015     363                  1.000                         98.3                     0.182
+2017     363                  1.000                         99.2                     0.172
+2018     363                  0.989                         98.6                     0.174
+2019     360                  1.000                         98.9                     0.165
+For reference, 2016's own mean distance to its centres is 0.176.
