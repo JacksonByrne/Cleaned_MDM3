@@ -1,0 +1,42 @@
+Loaded 4017 days (2009-01-01 to 2019-12-31)
+
+=== CHECK 1: overnight minimum (00:00-06:00), 2016 ===
+     night_min_GW  daily_mean_GW  night_as_%_of_mean
+Jan         26.74          38.76                69.0
+Feb         27.43          39.10                70.1
+Mar         26.98          37.24                72.4
+Apr         25.12          34.65                72.5
+May         21.99          31.56                69.7
+Jun         21.32          31.50                67.7
+Jul         20.91          30.62                68.3
+Aug         20.75          30.40                68.3
+Sep         21.19          31.68                66.9
+Oct         22.96          33.67                68.2
+Nov         25.79          37.37                69.0
+Dec         26.06          36.77                70.9
+-> The overnight minimum is 67-73% of the daily mean in every month: it rises and falls with demand, so effects are proportional (log model).
+
+=== CHECK 2: summer weekday dip ===
+Weekday demand relative to June (median over years), by ISO week number:
+week
+22    0.986
+23    1.001
+24    1.002
+25    0.997
+26    0.997
+27    1.000
+28    0.991
+29    0.998
+30    0.978
+31    0.957
+32    0.967
+33    0.980
+34    0.990
+35    0.989
+36    1.008
+37    1.017
+38    1.025
+39    1.026
+40    1.031
+-> Lowest week is week 31 at 0.957 (4.3% below June).
+-> The dip is gradual and lasts about the length of the school holidays, rather than a sharp one-to-two-week industrial shutdown, so it is modelled as one summer-holiday dummy.
