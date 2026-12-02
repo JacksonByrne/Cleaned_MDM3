@@ -1,0 +1,89 @@
+{
+  "args": {
+    "data": "merged_residual.csv",
+    "out": "nn_residual",
+    "years": null,
+    "train_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+    ],
+    "val_years": [
+      2018
+    ],
+    "test_years": [
+      2019
+    ],
+    "detrend": false,
+    "split": "days",
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "hidden": [
+      56,
+      68,
+      40,
+      16
+    ],
+    "activation": "silu",
+    "dropout": 0.02,
+    "epochs": 300,
+    "batch": 64,
+    "lr": 0.00316,
+    "weight_decay": 5.7e-06,
+    "patience": 30,
+    "calendar_features": true,
+    "seed": 0
+  },
+  "features": [
+    "temperature_2m_air",
+    "wind_speed_10m",
+    "precipitation_mm",
+    "dewpoint_2m_temp",
+    "HDD15.5",
+    "embedded_solar_cap_MW",
+    "hour_sin",
+    "hour_cos",
+    "asleep",
+    "is_bank_holiday",
+    "is_day_before_bh",
+    "is_day_after_bh",
+    "is_christmas_day",
+    "is_christmas_eve",
+    "is_boxing_day",
+    "is_new_years_day",
+    "is_nye",
+    "is_xmas_period",
+    "dow_sin",
+    "dow_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "metrics": {
+    "train2009-2017_val2018_test2019": {
+      "train": {
+        "RMSE_GW": 0.5003391630502281,
+        "MAE_GW": 0.3792840357585179,
+        "MAPE_%": 54.57797599461066,
+        "R2": 0.9813288213104554
+      },
+      "val": {
+        "RMSE_GW": 0.9769069796315889,
+        "MAE_GW": 0.7019595848877539,
+        "MAPE_%": 52.29685676917756,
+        "R2": 0.9232819177691818
+      },
+      "test": {
+        "RMSE_GW": 0.9155101519847384,
+        "MAE_GW": 0.6877944063845328,
+        "MAPE_%": 118.16215518769863,
+        "R2": 0.9197174307476954
+      }
+    }
+  }
+}

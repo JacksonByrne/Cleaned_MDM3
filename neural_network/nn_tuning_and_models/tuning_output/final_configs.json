@@ -1,0 +1,78 @@
+{
+  "baseline_64-64-32_sigmoid": {
+    "cfg": {
+      "hidden": [
+        64,
+        64,
+        32
+      ],
+      "act": "sigmoid",
+      "lr": 0.001,
+      "batch": 128,
+      "wd": 1e-05,
+      "dropout": 0.0
+    },
+    "calendar": true
+  },
+  "grid_best_relu_[50, 20]": {
+    "cfg": {
+      "hidden": [
+        50,
+        20
+      ],
+      "act": "relu",
+      "lr": 0.001,
+      "batch": 128,
+      "wd": 1e-05,
+      "dropout": 0.0
+    },
+    "calendar": true
+  },
+  "optuna_rank1": {
+    "cfg": {
+      "hidden": [
+        95,
+        100,
+        22,
+        11
+      ],
+      "act": "silu",
+      "lr": 0.0031576065342512677,
+      "batch": 64,
+      "wd": 5.654925553722727e-06,
+      "dropout": 0.019901349283026882
+    },
+    "calendar": true
+  },
+  "optuna_rank2": {
+    "cfg": {
+      "hidden": [
+        253,
+        66,
+        124
+      ],
+      "act": "silu",
+      "lr": 0.0007370355087153947,
+      "batch": 64,
+      "wd": 1.7474621029268124e-05,
+      "dropout": 0.009740996666794068
+    },
+    "calendar": true
+  },
+  "optuna_rank3": {
+    "cfg": {
+      "hidden": [
+        56,
+        68,
+        40,
+        16
+      ],
+      "act": "silu",
+      "lr": 0.004223147867472334,
+      "batch": 64,
+      "wd": 1.659393714092085e-06,
+      "dropout": 0.07283848100136053
+    },
+    "calendar": true
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "args": {
+    "data": "merged_weather_demand.csv",
+    "out": "nn_output_holidays",
+    "years": null,
+    "train_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+    ],
+    "val_years": [
+      2018
+    ],
+    "test_years": [
+      2019
+    ],
+    "detrend": true,
+    "split": "days",
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "hidden": [
+      56,
+      68,
+      40,
+      16
+    ],
+    "activation": "silu",
+    "dropout": 0.07,
+    "epochs": 300,
+    "batch": 64,
+    "lr": 0.00422,
+    "weight_decay": 1.7e-06,
+    "patience": 30,
+    "calendar_features": true,
+    "seed": 0
+  },
+  "features": [
+    "temperature_2m_air",
+    "wind_speed_10m",
+    "precipitation_mm",
+    "dewpoint_2m_temp",
+    "HDD15.5",
+    "embedded_solar_cap_MW",
+    "hour_sin",
+    "hour_cos",
+    "asleep",
+    "is_bank_holiday",
+    "is_day_before_bh",
+    "is_day_after_bh",
+    "is_christmas_day",
+    "is_christmas_eve",
+    "is_boxing_day",
+    "is_new_years_day",
+    "is_nye",
+    "is_xmas_period",
+    "dow_sin",
+    "dow_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "metrics": {
+    "train2009-2017_val2018_test2019": {
+      "train": {
+        "RMSE_GW": 0.7742097334823785,
+        "MAE_GW": 0.5871631997276635,
+        "MAPE_%": 1.7207981246938169,
+        "R2": 0.9899463171226572
+      },
+      "val": {
+        "RMSE_GW": 0.9375503349523674,
+        "MAE_GW": 0.6972103156012475,
+        "MAPE_%": 2.105833673786263,
+        "R2": 0.983445523893247
+      },
+      "test": {
+        "RMSE_GW": 0.8839772896164412,
+        "MAE_GW": 0.6674826649848271,
+        "MAPE_%": 2.0687742854219366,
+        "R2": 0.9840292049320929
+      }
+    }
+  }
+}

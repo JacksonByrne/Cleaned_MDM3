@@ -1,0 +1,80 @@
+{
+  "args": {
+    "data": "merged_weather_demand.csv",
+    "out": "nn_output_large",
+    "years": null,
+    "train_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+    ],
+    "val_years": [
+      2018
+    ],
+    "test_years": [
+      2019
+    ],
+    "detrend": true,
+    "split": "days",
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "hidden": [
+      95,
+      100,
+      22,
+      11
+    ],
+    "activation": "silu",
+    "dropout": 0.07,
+    "epochs": 300,
+    "batch": 64,
+    "lr": 0.00422,
+    "weight_decay": 1.7e-06,
+    "patience": 30,
+    "calendar_features": true,
+    "seed": 0
+  },
+  "features": [
+    "temperature_2m_air",
+    "wind_speed_10m",
+    "precipitation_mm",
+    "dewpoint_2m_temp",
+    "HDD15.5",
+    "embedded_solar_cap_MW",
+    "hour_sin",
+    "hour_cos",
+    "asleep",
+    "dow_sin",
+    "dow_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "metrics": {
+    "train2009-2017_val2018_test2019": {
+      "train": {
+        "RMSE_GW": 0.8979075773344277,
+        "MAE_GW": 0.6557978044721452,
+        "MAPE_%": 2.028241918726373,
+        "R2": 0.9864770575067258
+      },
+      "val": {
+        "RMSE_GW": 1.1423964570450391,
+        "MAE_GW": 0.7795005566835159,
+        "MAPE_%": 2.3444304898265593,
+        "R2": 0.9754212410814299
+      },
+      "test": {
+        "RMSE_GW": 1.119988380534206,
+        "MAE_GW": 0.7449239441432775,
+        "MAPE_%": 2.320201224344885,
+        "R2": 0.974362754875272
+      }
+    }
+  }
+}

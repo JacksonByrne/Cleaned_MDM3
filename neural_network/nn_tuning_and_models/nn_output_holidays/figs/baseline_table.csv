@@ -1,0 +1,4 @@
+Model,RMSE_GW,MAE_GW,MAPE_%,R2
+Model,0.8654,0.6578,2.0466,0.9846
+Same hour yesterday,2.437,1.5852,4.8576,0.878
+Same hour last week,1.9275,1.2861,3.9571,0.9237
